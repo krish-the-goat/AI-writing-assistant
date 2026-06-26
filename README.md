@@ -39,30 +39,78 @@ This repository has been extensively hardened against modern vulnerabilities:
 
 **Frontend:** React (Vite), Tailwind CSS, Axios.
 
-## 🚀 Quick Start
+## 🚀 How to Run Locally
 
-### 1. Backend Setup
+### Prerequisites
+Before you begin, ensure you have the following installed on your system:
+- **Node.js** (v18 or higher)
+- **Python** (3.10 or higher)
+- **PostgreSQL** (running locally or via Docker)
+- A **Google Gemini API Key** (Get one from [Google AI Studio](https://aistudio.google.com/))
+- An **SMTP App Password** (e.g., Gmail App Password for sending verification emails)
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/krish-the-goat/AI-writing-assistant.git
+cd AI-writing-assistant
+```
+
+### 2. Database Setup
+Ensure PostgreSQL is running on your machine and create a new database for the project:
+```sql
+CREATE DATABASE ai_writer_db;
+```
+
+### 3. Backend Setup
+Open a terminal and navigate to the `backend` directory:
 ```bash
 cd backend
+
+# Create a virtual environment
 python -m venv venv
+
+# Activate the virtual environment
+# On macOS/Linux:
 source venv/bin/activate
+# On Windows:
+venv\Scripts\activate
+
+# Install dependencies
 pip install -r requirements.txt
 
-# Setup your .env file
+# Create your environment variables file
 cp .env.example .env
+```
 
-# Run database migrations
+**Configure `.env`**:
+Open the `backend/.env` file in your editor and fill in the required credentials:
+- `DATABASE_URL=postgresql+asyncpg://<USER>:<PASSWORD>@localhost/ai_writer_db`
+- `GEMINI_API_KEY=your_gemini_api_key_here`
+- `SMTP_USER=your_email@gmail.com`
+- `SMTP_PASSWORD=your_app_specific_password`
+- `SECRET_KEY=generate_a_random_secure_string`
+
+**Run Migrations & Start Server**:
+```bash
+# Apply database migrations
 alembic upgrade head
 
-# Start the server
+# Start the FastAPI backend
 uvicorn main:app --reload
 ```
+The backend API will now be running at `http://localhost:8000`.
 
-### 2. Frontend Setup
+### 4. Frontend Setup
+Open a **new** terminal window and navigate to the `frontend` directory:
 ```bash
 cd frontend
+
+# Install Node modules
 npm install
 
-# Start the dev server
+# Start the Vite development server
 npm run dev
 ```
+The frontend will now be accessible at `http://localhost:5173`. 
+
+🎉 **You're all set!** Open the frontend URL in your browser to start generating content.
